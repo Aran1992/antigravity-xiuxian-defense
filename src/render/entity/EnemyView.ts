@@ -3,6 +3,7 @@ import { Camera } from '../Camera';
 import { VisualEntity } from './VisualEntity';
 import { TransformComponent } from '../../core/components/TransformComponent';
 import { HealthComponent } from '../../core/components/HealthComponent';
+import { Entity } from '../../core/ecs/Entity';
 
 export class EnemyView implements VisualEntity {
   public readonly container: Container;
@@ -10,7 +11,7 @@ export class EnemyView implements VisualEntity {
 
   constructor(
     parentContainer: Container,
-    private entity: any
+    private entity: Entity
   ) {
     this.container = new Container();
     parentContainer.addChild(this.container);

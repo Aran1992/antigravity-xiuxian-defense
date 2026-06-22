@@ -1,5 +1,6 @@
 import { Component } from './Component';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type ComponentConstructor<T extends Component> = new (...args: any[]) => T;
 
 export class Entity {

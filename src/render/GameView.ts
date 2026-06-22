@@ -7,6 +7,7 @@ import { EnemyTag } from '../core/components/EnemyTag';
 import { ProjectileComponent } from '../core/components/ProjectileComponent';
 import { TriggerType } from '../core/tca/TriggerManager';
 import type { TriggerContext } from '../core/tca/TriggerManager';
+import { Entity } from '../core/ecs/Entity';
 
 import { BackgroundView } from './BackgroundView';
 import { EffectManager } from './EffectManager';
@@ -153,7 +154,7 @@ export class GameView {
   /**
    * Creates Pixi graphic wrappers for logic entities.
    */
-  private createVisualRepresentation(entity: any): void {
+  private createVisualRepresentation(entity: Entity): void {
     const transform = entity.getComponent(TransformComponent);
     if (!transform) return;
 

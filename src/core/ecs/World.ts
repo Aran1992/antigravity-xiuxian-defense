@@ -1,6 +1,7 @@
 import { Entity } from './Entity';
 import type { ComponentConstructor } from './Entity';
 import { System } from './System';
+import { Component } from './Component';
 
 export class World {
   private entities: Map<string, Entity> = new Map();
@@ -62,7 +63,7 @@ export class World {
   /**
    * Filters and returns entities that have all of the specified component types.
    */
-  public getEntitiesWith(...componentClasses: ComponentConstructor<any>[]): Entity[] {
+  public getEntitiesWith(...componentClasses: ComponentConstructor<Component>[]): Entity[] {
     const results: Entity[] = [];
     for (const entity of this.entities.values()) {
       if (entity.isDestroyed) continue;

@@ -5,9 +5,9 @@ export interface TcaEffect {
   name: string;
   trigger: string; // e.g. "ON_ENEMY_HIT", "ON_ENEMY_KILLED", "ON_HERO_HIT"
   conditionType: string; // e.g. "CHANCE", "NONE"
-  conditionParams: any; // e.g. { probability: 0.3 }
+  conditionParams?: Record<string, number>; // e.g. { probability: 0.3 }
   actionType: string; // e.g. "SPLASH_DAMAGE", "HEAL_HERO", "CHAIN_LIGHTNING", "SPEED_BUFF"
-  actionParams: any; // e.g. { radius: 100, damagePercent: 0.5 }
+  actionParams?: Record<string, number>; // e.g. { radius: 100, damagePercent: 0.5 }
 }
 
 export class TcaComponent extends Component {

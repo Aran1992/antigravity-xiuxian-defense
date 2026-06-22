@@ -2,13 +2,14 @@ import { Container, Graphics } from 'pixi.js';
 import { Camera } from '../Camera';
 import { VisualEntity } from './VisualEntity';
 import { TransformComponent } from '../../core/components/TransformComponent';
+import { Entity } from '../../core/ecs/Entity';
 
 export class HeroView implements VisualEntity {
   public readonly container: Container;
 
   constructor(
     parentContainer: Container,
-    private entity: any
+    private entity: Entity
   ) {
     this.container = new Container();
     parentContainer.addChild(this.container);

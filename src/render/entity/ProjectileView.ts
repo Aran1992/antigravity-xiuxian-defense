@@ -4,13 +4,14 @@ import { VisualEntity } from './VisualEntity';
 import { EffectManager } from '../EffectManager';
 import { TransformComponent } from '../../core/components/TransformComponent';
 import { ProjectileComponent } from '../../core/components/ProjectileComponent';
+import { Entity } from '../../core/ecs/Entity';
 
 export class ProjectileView implements VisualEntity {
   public readonly container: Container;
 
   constructor(
     parentContainer: Container,
-    private entity: any,
+    private entity: Entity,
     private effectManager: EffectManager
   ) {
     this.container = new Container();
