@@ -49,11 +49,11 @@ export class EffectManager {
         graphics: splashRing,
         update: (dt) => {
           currentRadius += (targetRadius - currentRadius) * dt * 8;
-          const alpha = 1.0 - (currentRadius / targetRadius);
-          
+          const alpha = 1.0 - currentRadius / targetRadius;
+
           splashRing.clear();
           splashRing.circle(0, 0, currentRadius).stroke({ color: 0xff8c00, width: 2, alpha });
-          
+
           const screenPos = this.camera.toScreen(ctx.x || 0, ctx.y || 0);
           splashRing.x = screenPos.x;
           splashRing.y = screenPos.y;
@@ -69,13 +69,13 @@ export class EffectManager {
       this.effectContainer.addChild(lightning);
 
       let life = 0.15; // 0.15s duration
-      
+
       // Calculate mid points to draw a jagged line
       const startX = ctx.startX || 0;
       const startY = ctx.startY || 0;
       const endX = ctx.endX || 0;
       const endY = ctx.endY || 0;
-      
+
       const midX = (startX + endX) / 2 + (Math.random() - 0.5) * 40;
       const midY = (startY + endY) / 2 + (Math.random() - 0.5) * 40;
 
@@ -91,16 +91,18 @@ export class EffectManager {
 
           lightning.clear();
           // Glow effect (wide line with high alpha)
-          lightning.moveTo(screenStart.x, screenStart.y)
-                   .lineTo(screenMid.x, screenMid.y)
-                   .lineTo(screenEnd.x, screenEnd.y)
-                   .stroke({ color: 0x00ffff, width: 4, alpha: life / 0.15 });
+          lightning
+            .moveTo(screenStart.x, screenStart.y)
+            .lineTo(screenMid.x, screenMid.y)
+            .lineTo(screenEnd.x, screenEnd.y)
+            .stroke({ color: 0x00ffff, width: 4, alpha: life / 0.15 });
 
           // Center bright bolt
-          lightning.moveTo(screenStart.x, screenStart.y)
-                   .lineTo(screenMid.x, screenMid.y)
-                   .lineTo(screenEnd.x, screenEnd.y)
-                   .stroke({ color: 0xffffff, width: 1.5, alpha: life / 0.15 });
+          lightning
+            .moveTo(screenStart.x, screenStart.y)
+            .lineTo(screenMid.x, screenMid.y)
+            .lineTo(screenEnd.x, screenEnd.y)
+            .stroke({ color: 0xffffff, width: 1.5, alpha: life / 0.15 });
 
           return true;
         }
@@ -111,7 +113,13 @@ export class EffectManager {
   /**
    * Spawns a floating text that floats upward and fades away.
    */
-  public spawnFloatingText(text: string, worldX: number, worldY: number, color: number, fontSize: number = 20): void {
+  public spawnFloatingText(
+    text: string,
+    worldX: number,
+    worldY: number,
+    color: number,
+    fontSize: number = 20
+  ): void {
     const style = new TextStyle({
       fontFamily: 'Outfit, Inter, sans-serif',
       fontSize,

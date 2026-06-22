@@ -78,14 +78,15 @@ export class TriggerManager {
 
   private evaluateCondition(effect: TcaEffect, context: TriggerContext): boolean {
     switch (effect.conditionType) {
-      case 'CHANCE':
+      case 'CHANCE': {
         const prob = effect.conditionParams?.probability ?? 1.0;
         return Math.random() < prob;
+      }
       case 'HP_LESS_THAN':
         if (context.hero) {
           const hpComp = context.hero.getComponent(HealthComponent);
           if (hpComp) {
-            return (hpComp.hp / hpComp.maxHp) < (effect.conditionParams?.threshold ?? 0.5);
+            return hpComp.hp / hpComp.maxHp < (effect.conditionParams?.threshold ?? 0.5);
           }
         }
         return false;
@@ -105,7 +106,7 @@ export class TriggerManager {
           if (hpComp) {
             const amount = effect.actionParams?.amount ?? 10;
             hpComp.heal(amount);
-            
+
             // Emit a mock event for UI to display heal numbers
             this.emit('ON_HERO_HEAL', { world, hero, damage: amount });
           }
@@ -132,7 +133,7 @@ export class TriggerManager {
               if (dist <= radius) {
                 const otherHp = otherEnemy.getComponent(HealthComponent)!;
                 otherHp.takeDamage(splashDamage);
-                
+
                 // Trigger damage event for visuals (so floats damage numbers spawn)
                 this.emit(TriggerType.ON_ENEMY_HIT, {
                   world,
@@ -143,7 +144,7 @@ export class TriggerManager {
                 });
               }
             }
-            
+
             // Trigger visual splash effect event
             this.emit('ON_SPLASH_EFFECT', {
               world,

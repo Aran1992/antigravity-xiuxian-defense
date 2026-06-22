@@ -46,14 +46,14 @@ async function bootstrap() {
       if (!hero) return;
 
       const health = hero.getComponent(HealthComponent)!;
-      
+
       // Update气血 (HP) HUD
       elHpValue.textContent = `${Math.floor(health.hp)}/${health.maxHp}`;
-      
+
       // Update感悟进度 (XP) Bar
       const xpRatio = Math.min(100, (engine.xp / engine.xpNeeded) * 100);
       elXpBarFill.style.width = `${xpRatio}%`;
-      
+
       // Update境界 (Level) Display
       elLevelDisplay.textContent = `第 ${engine.level} 重境界`;
 
@@ -73,7 +73,7 @@ function setupUserInterface() {
     elStartMenu.classList.remove('active');
     elStartMenu.classList.add('hidden');
     elHudOverlay.classList.remove('hidden');
-    
+
     engine.start();
   });
 
@@ -82,7 +82,7 @@ function setupUserInterface() {
     elGameoverOverlay.classList.remove('active');
     elGameoverOverlay.classList.add('hidden');
     elHudOverlay.classList.remove('hidden');
-    
+
     engine.start();
   });
 
@@ -99,7 +99,7 @@ function setupUserInterface() {
     options.forEach((card) => {
       const cardEl = document.createElement('div');
       cardEl.className = 'upgrade-card';
-      
+
       // Select card tag label based on index / category
       let tagText = '功法';
       if (card.id.includes('fire') || card.id.includes('lightning')) {
@@ -121,7 +121,7 @@ function setupUserInterface() {
       cardEl.addEventListener('click', () => {
         // Apply select upgrade card
         engine.selectUpgrade(card);
-        
+
         // Hide upgrade menu
         elUpgradeOverlay.classList.remove('active');
         elUpgradeOverlay.classList.add('hidden');

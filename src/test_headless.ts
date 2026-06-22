@@ -26,14 +26,16 @@ if (!hero) {
 const heroTrans = hero.getComponent(TransformComponent)!;
 const heroHealth = hero.getComponent(HealthComponent)!;
 
-console.log(`[初始状态] 主角已生成：HP: ${heroHealth.hp}/${heroHealth.maxHp}, 位置: (${heroTrans.x}, ${heroTrans.y})`);
+console.log(
+  `[初始状态] 主角已生成：HP: ${heroHealth.hp}/${heroHealth.maxHp}, 位置: (${heroTrans.x}, ${heroTrans.y})`
+);
 
 // 2. 赋予主角两个 Roguelike 卡牌升级（用于验证 TCA 是否生效）
 // - 溅射伤害 (Splashing Flame)
 // - 击杀吸血 (Soul Devour)
 console.log('\n[选择升级] 为主角装备卡牌：');
-const cardSplash = engine.CARD_POOL.find(c => c.id === 'splash_fire')!;
-const cardHeal = engine.CARD_POOL.find(c => c.id === 'healing_strike')!;
+const cardSplash = engine.CARD_POOL.find((c) => c.id === 'splash_fire')!;
+const cardHeal = engine.CARD_POOL.find((c) => c.id === 'healing_strike')!;
 
 console.log(`- 装备卡牌: [${cardSplash.name}] -> ${cardSplash.description}`);
 console.log(`- 装备卡牌: [${cardHeal.name}] -> ${cardHeal.description}`);
@@ -54,7 +56,9 @@ engine.triggerManager.subscribe(TriggerType.ON_ENEMY_HIT, (ctx: TriggerContext) 
 });
 
 engine.triggerManager.subscribe('ON_SPLASH_EFFECT', (ctx: TriggerContext) => {
-  console.log(`   └─> [TCA 触发 SPLASH_DAMAGE] 造成溅射，中心点: (${ctx.x}, ${ctx.y}), 溅射半径: ${ctx.radius}`);
+  console.log(
+    `   └─> [TCA 触发 SPLASH_DAMAGE] 造成溅射，中心点: (${ctx.x}, ${ctx.y}), 溅射半径: ${ctx.radius}`
+  );
 });
 
 engine.triggerManager.subscribe(TriggerType.ON_ENEMY_KILLED, (ctx: TriggerContext) => {
@@ -95,20 +99,24 @@ const step = 0.1;
 
 for (let i = 0; i < 30; i++) {
   totalSimTime += step;
-  
+
   // 我们手动调用 tick，但不触发引擎自带的 spawn 机制（只测试我们手动加入的这两个目标）
   // 为了不触发 spawn 机制，我们在测试中仅执行 world.update
   engine.world.update(step);
-  
+
   // 打印活跃的实体以检查子弹和状态
   const projectiles = engine.world.getEntitiesWith(ProjectileComponent);
-  
-  console.log(`时间: ${totalSimTime.toFixed(1)}s | 主角 Y: ${heroTrans.y.toFixed(1)} | 活跃子弹数: ${projectiles.length}`);
-  
+
+  console.log(
+    `时间: ${totalSimTime.toFixed(1)}s | 主角 Y: ${heroTrans.y.toFixed(1)} | 活跃子弹数: ${projectiles.length}`
+  );
+
   for (const p of projectiles) {
     const projComp = p.getComponent(ProjectileComponent)!;
     const projTrans = p.getComponent(TransformComponent)!;
-    console.log(`   * 子弹位置: (${projTrans.x.toFixed(1)}, ${projTrans.y.toFixed(1)}), 进度: ${(projComp.progress * 100).toFixed(0)}%, 目标: ${projComp.targetEntityId}`);
+    console.log(
+      `   * 子弹位置: (${projTrans.x.toFixed(1)}, ${projTrans.y.toFixed(1)}), 进度: ${(projComp.progress * 100).toFixed(0)}%, 目标: ${projComp.targetEntityId}`
+    );
   }
 
   // 如果敌人都死了，提前结束
@@ -120,5 +128,7 @@ for (let i = 0; i < 30; i++) {
 }
 
 console.log('\n==================================================');
-console.log(`[测试结束] 最终主角等级: ${engine.level}, 经验值: ${engine.xp}/${engine.xpNeeded}, 主角HP: ${heroHealth.hp}/${heroHealth.maxHp}`);
+console.log(
+  `[测试结束] 最终主角等级: ${engine.level}, 经验值: ${engine.xp}/${engine.xpNeeded}, 主角HP: ${heroHealth.hp}/${heroHealth.maxHp}`
+);
 console.log('==================================================');

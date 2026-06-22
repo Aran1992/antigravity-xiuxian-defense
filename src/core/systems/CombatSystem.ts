@@ -51,14 +51,14 @@ export class CombatSystem extends System {
         if (entity.hasComponent(HeroTag)) {
           // HERO RANGED ATTACK (Spawn Projectile)
           const targetTrans = target.getComponent(TransformComponent)!;
-          
+
           // Determine if Hero has Multi-shot from TCA upgrades
           let multishotCount = 0;
           const tca = entity.getComponent(TcaComponent);
           if (tca) {
             for (const effect of tca.effects) {
               if (effect.actionType === 'MULTISHOT_ADD') {
-                multishotCount += (effect.actionParams?.amount ?? 1);
+                multishotCount += effect.actionParams?.amount ?? 1;
               }
             }
           }
@@ -72,26 +72,45 @@ export class CombatSystem extends System {
               // Offset targets visually (left and right) to give spread effect
               const angleOffset = 0.15 * i; // Radians offset
               const dist = Math.sqrt(
-                Math.pow(targetTrans.x - transform.x, 2) + 
-                Math.pow(targetTrans.y - transform.y, 2)
+                Math.pow(targetTrans.x - transform.x, 2) + Math.pow(targetTrans.y - transform.y, 2)
               );
-              const angleBase = Math.atan2(targetTrans.y - transform.y, targetTrans.x - transform.x);
-              
+              const angleBase = Math.atan2(
+                targetTrans.y - transform.y,
+                targetTrans.x - transform.x
+              );
+
               // Left spread
               const targetXLeft = transform.x + Math.cos(angleBase - angleOffset) * dist;
               const targetYLeft = transform.y + Math.sin(angleBase - angleOffset) * dist;
-              this.spawnProjectile(world, transform, { x: targetXLeft, y: targetYLeft }, combat.damage, target.id, i * 15);
+              this.spawnProjectile(
+                world,
+                transform,
+                { x: targetXLeft, y: targetYLeft },
+                combat.damage,
+                target.id,
+                i * 15
+              );
 
               // Right spread
               const targetXRight = transform.x + Math.cos(angleBase + angleOffset) * dist;
               const targetYRight = transform.y + Math.sin(angleBase + angleOffset) * dist;
-              this.spawnProjectile(world, transform, { x: targetXRight, y: targetYRight }, combat.damage, target.id, i * 15 + 5);
+              this.spawnProjectile(
+                world,
+                transform,
+                { x: targetXRight, y: targetYRight },
+                combat.damage,
+                target.id,
+                i * 15 + 5
+              );
             }
           }
 
           combat.cooldownTimer = combat.attackCooldown;
-          this.triggerManager.emit(TriggerType.ON_ATTACK, { world, hero: entity, projectile: undefined });
-
+          this.triggerManager.emit(TriggerType.ON_ATTACK, {
+            world,
+            hero: entity,
+            projectile: undefined
+          });
         } else if (entity.hasComponent(EnemyTag)) {
           // ENEMY MELEE ATTACK (Melee damage Hero)
           targetHealth.takeDamage(combat.damage);
@@ -125,8 +144,8 @@ export class CombatSystem extends System {
         sourceTrans.y,
         targetTrans.x,
         targetTrans.y,
-        0,    // progress
-        0.7,  // duration
+        0, // progress
+        0.7, // duration
         damage,
         70 + arcHeightOffset // maxHeight of arc
       )

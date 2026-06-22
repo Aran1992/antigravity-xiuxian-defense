@@ -27,9 +27,10 @@ export class HeroView implements VisualEntity {
     // Draw 4 tick marks around it
     for (let r = 0; r < 4; r++) {
       const ang = (r * Math.PI) / 2;
-      runeRing.moveTo(Math.cos(ang) * 16, Math.sin(ang) * 16)
-              .lineTo(Math.cos(ang) * 22, Math.sin(ang) * 22)
-              .stroke({ color: 0x38bdf8, width: 2 });
+      runeRing
+        .moveTo(Math.cos(ang) * 16, Math.sin(ang) * 16)
+        .lineTo(Math.cos(ang) * 22, Math.sin(ang) * 22)
+        .stroke({ color: 0x38bdf8, width: 2 });
     }
     runeRing.name = 'runeRing';
     this.container.addChild(runeRing);

@@ -13,7 +13,7 @@ export class ProjectileSystem extends System {
 
   public update(world: World, dt: number): void {
     const projectiles = world.getEntitiesWith(ProjectileComponent, TransformComponent);
-    
+
     // Find Hero entity for TriggerContext
     const heroes = world.getEntitiesWith(HeroTag);
     const hero = heroes.length > 0 ? heroes[0] : undefined;

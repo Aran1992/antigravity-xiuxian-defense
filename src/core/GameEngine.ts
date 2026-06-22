@@ -37,7 +37,7 @@ export class GameEngine {
   public xpNeeded: number = 100;
   public wave: number = 1;
   public waveTimer: number = 0;
-  
+
   public isPaused: boolean = false;
   public isGameOver: boolean = false;
 
@@ -161,7 +161,7 @@ export class GameEngine {
    */
   public start(): void {
     this.world.clear();
-    
+
     this.score = 0;
     this.kills = 0;
     this.xp = 0;
@@ -225,7 +225,7 @@ export class GameEngine {
       this.xp -= this.xpNeeded;
       this.level++;
       this.xpNeeded = Math.floor(this.xpNeeded * 1.3);
-      
+
       // Pause game and trigger level up card draft
       this.triggerLevelUp();
     }
@@ -233,11 +233,11 @@ export class GameEngine {
 
   private triggerLevelUp(): void {
     this.isPaused = true;
-    
+
     // Choose 3 random unique upgrades from card pool
     const options: CardUpgrade[] = [];
     const poolCopy = [...this.CARD_POOL];
-    
+
     while (options.length < 3 && poolCopy.length > 0) {
       const idx = Math.floor(Math.random() * poolCopy.length);
       options.push(poolCopy.splice(idx, 1)[0]);
@@ -259,7 +259,10 @@ export class GameEngine {
       const tca = hero.getComponent(TcaComponent);
       if (tca) {
         // Deep copy the effect to avoid sharing references
-        tca.addEffect({ ...card.effect, id: card.id + '_' + Math.random().toString(36).substring(2, 5) });
+        tca.addEffect({
+          ...card.effect,
+          id: card.id + '_' + Math.random().toString(36).substring(2, 5)
+        });
       }
     }
 
@@ -303,13 +306,13 @@ export class GameEngine {
   private spawnEnemyAhead(heroY: number): void {
     const enemy = this.world.createEntity();
     enemy.addComponent(new EnemyTag());
-    
+
     // Spawn in a horizontal band above the hero
     const spawnX = (Math.random() - 0.5) * 360; // Spawn within screen horizontal limits
     const spawnY = heroY + 500; // 500 units ahead of the hero (above on screen)
-    
+
     enemy.addComponent(new TransformComponent(spawnX, spawnY));
-    
+
     // Scale enemy stats with current wave difficulty
     const speed = 25 + Math.min(20, this.wave * 2);
     const maxHp = 20 + (this.wave - 1) * 8;

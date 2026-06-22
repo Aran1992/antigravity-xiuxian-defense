@@ -18,7 +18,7 @@ import { ProjectileView } from './entity/ProjectileView';
 export class GameView {
   private app!: Application;
   private camera!: Camera;
-  
+
   // Containers mapping logic entity ID -> Visual Entity wrapper
   private visualEntities: Map<string, VisualEntity> = new Map();
 
@@ -44,7 +44,7 @@ export class GameView {
    */
   public async init(parentElement: HTMLElement): Promise<void> {
     this.app = new Application();
-    
+
     // PixiJS v8 Async Initialization
     await this.app.init({
       width: 450,
@@ -115,15 +115,15 @@ export class GameView {
         if (visualEntity && visualEntity instanceof EnemyView) {
           visualEntity.flashRed();
         }
-        
+
         // Float damage number at enemy position
         const trans = ctx.enemy.getComponent(TransformComponent);
         if (trans) {
           const isSplash = ctx.isSecondary;
           this.effectManager.spawnFloatingText(
-            `-${ctx.damage?.toFixed(0)}`, 
-            trans.x, 
-            trans.y, 
+            `-${ctx.damage?.toFixed(0)}`,
+            trans.x,
+            trans.y,
             isSplash ? 0xffbe1a : 0xffffff, // Orange float for splash, white for standard
             isSplash ? 16 : 20
           );

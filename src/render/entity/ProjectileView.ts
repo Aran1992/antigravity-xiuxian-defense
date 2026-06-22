@@ -28,13 +28,13 @@ export class ProjectileView implements VisualEntity {
     // 2. Actual Bullet core (offsets vertically on Y to represent trajectory)
     const bulletCore = new Container();
     bulletCore.name = 'bulletCore';
-    
+
     const fireG = new Graphics();
     // Glowing bullet bead
     fireG.circle(0, 0, 6).fill({ color: 0x00ffff }).stroke({ color: 0xffffff, width: 1.5 });
     // Inner star aura
     fireG.circle(0, 0, 2.5).fill({ color: 0xffffff });
-    
+
     bulletCore.addChild(fireG);
     this.container.addChild(bulletCore);
   }
@@ -51,16 +51,13 @@ export class ProjectileView implements VisualEntity {
 
     // Visual Parabolic height offset: h = 4 * H_max * t * (1 - t)
     const h = 4 * proj.maxHeight * proj.progress * (1 - proj.progress);
-    
+
     const bulletCore = this.container.getChildByName('bulletCore') as Container;
     if (bulletCore) {
       bulletCore.y = -h; // Offset upward on screen Y
-      
+
       // Generate particle trails
-      this.effectManager.spawnTrailParticle(
-        this.container.x, 
-        this.container.y - h
-      );
+      this.effectManager.spawnTrailParticle(this.container.x, this.container.y - h);
     }
 
     // Scale shadow size relative to projectile height

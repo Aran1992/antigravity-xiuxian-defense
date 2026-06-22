@@ -5,13 +5,13 @@
   --bg-color: #070a13;
   --panel-bg: rgba(13, 20, 38, 0.7);
   --glass-border: rgba(14, 165, 233, 0.25);
-  
-  --color-primary: #0ea5e9;    /* 灵力蓝 */
-  --color-secondary: #a855f7;  /* 修为紫 */
-  --color-gold: #f59e0b;       /* 金丹金 */
-  --color-danger: #ef4444;     /* 气血红 */
-  --color-success: #10b981;    /* 治愈绿 */
-  
+
+  --color-primary: #0ea5e9; /* 灵力蓝 */
+  --color-secondary: #a855f7; /* 修为紫 */
+  --color-gold: #f59e0b; /* 金丹金 */
+  --color-danger: #ef4444; /* 气血红 */
+  --color-success: #10b981; /* 治愈绿 */
+
   --font-title: 'Noto Serif SC', 'Georgia', serif;
   --font-sans: 'Outfit', 'Inter', 'SF Pro Display', system-ui, sans-serif;
 }
@@ -52,8 +52,9 @@ body {
   width: 450px;
   height: 800px;
   background-color: var(--bg-color);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8),
-              0 0 80px rgba(14, 165, 233, 0.15);
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.8),
+    0 0 80px rgba(14, 165, 233, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   overflow: hidden;
@@ -84,7 +85,9 @@ body {
   align-items: center;
   background-color: rgba(5, 7, 15, 0.85);
   backdrop-filter: blur(8px);
-  transition: opacity 0.4s ease, visibility 0.4s;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s;
 }
 
 .overlay-screen.hidden {
@@ -106,8 +109,9 @@ body {
   border-radius: 24px;
   background: var(--panel-bg);
   border: 1px solid var(--glass-border);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5),
-              inset 0 0 20px rgba(14, 165, 233, 0.1);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(14, 165, 233, 0.1);
   text-align: center;
   z-index: 11;
   animation: modalSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
@@ -179,15 +183,17 @@ body {
   font-weight: 800;
   letter-spacing: 2px;
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3),
-              inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 4px 15px rgba(2, 132, 199, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
   transition: all 0.2s ease;
 }
 
 .btn-premium:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(2, 132, 199, 0.5),
-              inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 25px rgba(2, 132, 199, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
   border-color: #38bdf8;
   background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
 }
@@ -218,7 +224,12 @@ body {
   width: 100%;
   padding: 16px 20px;
   z-index: 5;
-  background: linear-gradient(to bottom, rgba(7, 10, 19, 0.9) 0%, rgba(7, 10, 19, 0.6) 70%, rgba(7, 10, 19, 0) 100%);
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 10, 19, 0.9) 0%,
+    rgba(7, 10, 19, 0.6) 70%,
+    rgba(7, 10, 19, 0) 100%
+  );
   pointer-events: none;
   transition: opacity 0.3s;
 }
@@ -260,7 +271,12 @@ body {
 
 #xp-bar-fill {
   height: 100%;
-  background: linear-gradient(to right, var(--color-primary), var(--color-secondary), var(--color-gold));
+  background: linear-gradient(
+    to right,
+    var(--color-primary),
+    var(--color-secondary),
+    var(--color-gold)
+  );
   box-shadow: 0 0 8px var(--color-primary);
   transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   width: 0%;
@@ -301,9 +317,16 @@ body {
   color: #9ca3af;
 }
 
-#hp-value { color: var(--color-danger); text-shadow: 0 0 8px rgba(239, 68, 68, 0.2); }
-#wave-value { color: var(--color-secondary); }
-#kill-value { color: #f3f4f6; }
+#hp-value {
+  color: var(--color-danger);
+  text-shadow: 0 0 8px rgba(239, 68, 68, 0.2);
+}
+#wave-value {
+  color: var(--color-secondary);
+}
+#kill-value {
+  color: #f3f4f6;
+}
 
 /* ==========================================================================
    UPGRADE CARD DRAFT PANEL
@@ -357,15 +380,20 @@ body {
 }
 
 /* Different glows for distinct cards */
-.upgrade-card:nth-child(2) { border-left-color: var(--color-secondary); }
-.upgrade-card:nth-child(3) { border-left-color: var(--color-gold); }
+.upgrade-card:nth-child(2) {
+  border-left-color: var(--color-secondary);
+}
+.upgrade-card:nth-child(3) {
+  border-left-color: var(--color-gold);
+}
 
 .upgrade-card:hover {
   transform: scale(1.03) translateY(-2px);
   background: rgba(30, 41, 74, 0.85);
   border-color: rgba(14, 165, 233, 0.4);
-  box-shadow: 0 10px 25px rgba(14, 165, 233, 0.15),
-              0 0 15px rgba(14, 165, 233, 0.1);
+  box-shadow:
+    0 10px 25px rgba(14, 165, 233, 0.15),
+    0 0 15px rgba(14, 165, 233, 0.1);
 }
 
 .upgrade-card:active {

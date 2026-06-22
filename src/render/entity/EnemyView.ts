@@ -26,14 +26,15 @@ export class EnemyView implements VisualEntity {
 
     // 2. Spiky monster shell
     const body = new Graphics();
-    body.circle(0, 0, 14)
-        .fill({ color: 0x1e1b4b }) // Deep dark purple
-        .stroke({ color: 0xef4444, width: 2 }); // red outline
-    
+    body
+      .circle(0, 0, 14)
+      .fill({ color: 0x1e1b4b }) // Deep dark purple
+      .stroke({ color: 0xef4444, width: 2 }); // red outline
+
     // Draw eyes
     body.circle(-5, -4, 2.5).fill({ color: 0xff2222 });
     body.circle(-5, 4, 2.5).fill({ color: 0xff2222 });
-    
+
     // Spikes
     body.moveTo(14, 0).lineTo(18, -3).lineTo(14, -6).fill({ color: 0xef4444 });
     body.moveTo(14, 0).lineTo(18, 3).lineTo(14, 6).fill({ color: 0xef4444 });
@@ -55,7 +56,7 @@ export class EnemyView implements VisualEntity {
   }
 
   public flashRed(): void {
-    this.container.children.forEach(child => {
+    this.container.children.forEach((child) => {
       if (child instanceof Graphics) {
         child.tint = 0xff3b3b;
       }
@@ -85,7 +86,7 @@ export class EnemyView implements VisualEntity {
     const health = this.entity.getComponent(HealthComponent);
     const hpFill = this.container.getChildByName('hpFill') as Graphics;
     const hpBg = this.container.getChildByName('hpBg') as Graphics;
-    
+
     if (health && hpFill && hpBg) {
       // Hide HP bar if full health
       if (health.hp >= health.maxHp) {
@@ -95,7 +96,10 @@ export class EnemyView implements VisualEntity {
         hpFill.visible = true;
         hpBg.visible = true;
         const hpRatio = health.hp / health.maxHp;
-        hpFill.clear().rect(-16, -26, 32 * hpRatio, 4).fill({ color: 0xef4444 });
+        hpFill
+          .clear()
+          .rect(-16, -26, 32 * hpRatio, 4)
+          .fill({ color: 0xef4444 });
       }
     }
 
@@ -103,7 +107,7 @@ export class EnemyView implements VisualEntity {
     if (this.tintResetTimer > 0) {
       this.tintResetTimer -= dt;
       if (this.tintResetTimer <= 0) {
-        this.container.children.forEach(c => {
+        this.container.children.forEach((c) => {
           if (c instanceof Graphics) {
             c.tint = 0xffffff;
           }

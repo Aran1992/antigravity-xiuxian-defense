@@ -11,7 +11,13 @@ import { EnemyTag } from '../components/EnemyTag';
 
 export class BehaviorSystem extends System {
   public update(world: World, _dt: number): void {
-    const heroes = world.getEntitiesWith(HeroTag, TransformComponent, MovementComponent, CombatComponent, StateComponent);
+    const heroes = world.getEntitiesWith(
+      HeroTag,
+      TransformComponent,
+      MovementComponent,
+      CombatComponent,
+      StateComponent
+    );
     if (heroes.length === 0) return;
 
     const hero = heroes[0];
@@ -34,8 +40,13 @@ export class BehaviorSystem extends System {
     heroMovement.vy = heroMovement.speed; // Moving in positive Y direction
 
     // Scan for enemies
-    const enemies = world.getEntitiesWith(EnemyTag, TransformComponent, HealthComponent, StateComponent);
-    
+    const enemies = world.getEntitiesWith(
+      EnemyTag,
+      TransformComponent,
+      HealthComponent,
+      StateComponent
+    );
+
     let targetEnemy: Entity | null = null;
     if (heroCombat.targetEntityId) {
       const existingTarget = world.getEntity(heroCombat.targetEntityId);
@@ -82,7 +93,7 @@ export class BehaviorSystem extends System {
       if (dist <= heroCombat.attackRange) {
         // Face target
         heroTransform.angle = Math.atan2(dy, dx);
-        
+
         // If not attacking, transition state to ATTACKING (but keep moving forward)
         if (heroState.state !== UnitState.ATTACKING) {
           heroState.changeState(UnitState.ATTACKING);
@@ -130,10 +141,10 @@ export class BehaviorSystem extends System {
         const ny = dy / dist;
         enemyMovement.vx = nx * enemyMovement.speed;
         enemyMovement.vy = ny * enemyMovement.speed;
-        
+
         // Face the hero
         enemyTransform.angle = Math.atan2(dy, dx);
-        
+
         enemyState.changeState(UnitState.MOVING);
         enemyCombat.targetEntityId = hero.id;
       } else {
